@@ -1,5 +1,10 @@
 import streamlit as st
 
+from pollenradar.views.dashboard import view as dashboard
+from pollenradar.views.regional import view as regional
+from pollenradar.views.today import view as today
+from pollenradar.views.weekly import view as weekly
+
 
 def main() -> None:
     st.set_page_config(
@@ -10,30 +15,26 @@ def main() -> None:
     st.title("PollenRadar Analytics")
     st.write("Analyse und Visualisierung von Pollendaten.")
 
-    dashboard, analyse, visualisierung, datenimport = st.tabs(
+    tab_dashboard, tab_today, tab_weekly, tab_regional = st.tabs(
         [
             "Dashboard",
-            "Datenanalyse",
-            "Visualisierung",
-            "Datenimport",
+            "Heute",
+            "Wochenübersicht",
+            "Regionalvergleich",
         ]
     )
 
-    with dashboard:
-        st.header("Dashboard")
-        st.info("Hier wird später eine Übersicht der Pollendaten angezeigt.")
+    with tab_dashboard:
+        dashboard.render()
 
-    with analyse:
-        st.header("Datenanalyse")
-        st.info("Hier werden später statistische Auswertungen angezeigt.")
+    with tab_today:
+        today.render()
 
-    with visualisierung:
-        st.header("Visualisierung")
-        st.info("Hier werden später Diagramme und Vergleiche angezeigt.")
+    with tab_weekly:
+        weekly.render()
 
-    with datenimport:
-        st.header("Datenimport")
-        st.info("Hier können später API- oder CSV-Daten geladen werden.")
+    with tab_regional:
+        regional.render()
 
 
 if __name__ == "__main__":

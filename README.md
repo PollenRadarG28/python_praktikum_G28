@@ -50,7 +50,7 @@ Alle benötigten Python-Bibliotheken werden dadurch installiert.
 
 ## 4. Anwendung starten
 
-Sobald das Streamlit-Grundgerüst implementiert ist:
+Im Projektordner ausführen:
 
 ```bash
 streamlit run src/pollenradar/app.py
@@ -82,19 +82,15 @@ Anschließend auf GitHub einen Pull Request gegen `main` erstellen und das zugeh
 
 ## Projektstruktur
 
-```text
-src/
-└── pollenradar/
-    ├── app.py
-    ├── data/
-    ├── analysis/
-    └── visualization/
-tests/
-docs/
-requirements.txt
-pyproject.toml
-README.md
-```
+Die [Architekturdokumentation](docs/ARCHITECTURE.md) erklärt, wie ihr die vier
+Reiter erweitert und wo die zugehörigen Tests liegen.
+
+- `src/pollenradar/app.py` konfiguriert Streamlit und die Navigation.
+- `src/pollenradar/views/` enthält je ein Package für Dashboard, Heute,
+  Wochenübersicht und Regionalvergleich.
+- `src/pollenradar/data/` bündelt Datenzugriff und Aufbereitung.
+- `src/pollenradar/shared/` enthält gemeinsame Berechnungen und Diagramme.
+- `tests/` enthält die automatisierten Tests.
 
 ## Hinweise
 

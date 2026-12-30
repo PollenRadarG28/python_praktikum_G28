@@ -1,6 +1,6 @@
 import pandas as pd
 
-from pollenradar.analysis.preprocessing import prepare
+from pollenradar.data.preprocessing import prepare
 
 
 def test_prepare_sorts_and_parses_dates():
