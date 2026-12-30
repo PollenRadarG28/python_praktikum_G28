@@ -1,1 +1,0 @@
-"""Visualisierungen für PollenRadar."""
