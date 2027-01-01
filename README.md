@@ -48,7 +48,42 @@ python -m pip install -e .
 
 Alle benötigten Python-Bibliotheken werden dadurch installiert.
 
-## 4. Anwendung starten
+## 4. API konfigurieren
+
+Für den Zugriff auf die PollenRadar-API werden die
+Verbindungseinstellungen über Umgebungsvariablen konfiguriert.
+
+Kopiere zunächst die Datei `.env.example` im Projektverzeichnis.
+
+### Windows (PowerShell)
+
+```powershell
+Copy-Item .env.example .env
+```
+
+### Linux / macOS
+
+```bash
+cp .env.example .env
+```
+
+Trage anschließend die entsprechenden Zugangsdaten
+in der lokalen `.env`-Datei ein.
+
+| Variable | Beschreibung |
+|---|---|
+| POLLENRADAR_API_BASE_URL | Basis-URL der API |
+| POLLENRADAR_API_USERNAME | Benutzername für Basic Authentication |
+| POLLENRADAR_API_PASSWORD | Passwort für Basic Authentication |
+| POLLENRADAR_API_TIMEOUT | Zeitlimit in Sekunden (Standard: 40) |
+
+Die Zugangsdaten für den externen Zugriff werden innerhalb
+der Projektgruppe separat bereitgestellt.
+
+**Wichtig:** Die `.env`-Datei enthält vertrauliche Zugangsdaten
+und darf nicht in das Git-Repository aufgenommen werden.
+
+## 5. Anwendung starten
 
 Im Projektordner ausführen:
 
@@ -58,7 +93,7 @@ streamlit run src/pollenradar/app.py
 
 Die Anwendung ist anschließend normalerweise unter `http://localhost:8501` erreichbar.
 
-## 5. Git-Workflow
+## 6. Git-Workflow
 
 Für jede Aufgabe wird ein eigener Branch erstellt.
 
